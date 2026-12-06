@@ -1,0 +1,142 @@
+{
+  "version": "1.0.0",
+  "disciplinary_note": "All efficiencies below are documented modelling assumptions for a software simulation. They are not experimentally measured treatment efficiencies and must not be presented as validated performance.",
+  "stages": [
+    {
+      "key": "collection",
+      "name": "Greywater Collection",
+      "order": 1,
+      "type": "passive",
+      "turbidity_removal": 0.0,
+      "tds_removal": 0.0,
+      "ph_pull": 0.0,
+      "ph_target": 7.2,
+      "volume_loss": 0.0,
+      "turbidity_floor_ntu": 0.0,
+      "description": "Greywater from bathrooms, wash basins, laundry and kitchens is equalised in a collection tank. No quality change is modelled at this stage; the measured sample values are the baseline."
+    },
+    {
+      "key": "screening",
+      "name": "Screening & Grease Trap",
+      "order": 2,
+      "type": "physical",
+      "turbidity_removal": {
+        "Bathroom": 0.18,
+        "Wash basin": 0.16,
+        "Laundry": 0.22,
+        "Kitchen": 0.30,
+        "default": 0.18
+      },
+      "tds_removal": 0.0,
+      "ph_pull": 0.0,
+      "ph_target": 7.2,
+      "volume_loss": 0.005,
+      "turbidity_floor_ntu": 2.0,
+      "description": "A coarse screen removes hair, lint and food debris while a grease trap separates fats, oils and grease. Removal is higher for kitchen and laundry sources because they carry more grease and lint."
+    },
+    {
+      "key": "sedimentation",
+      "name": "Sedimentation",
+      "order": 3,
+      "type": "physical",
+      "turbidity_removal": 0.35,
+      "tds_removal": 0.02,
+      "ph_pull": 0.03,
+      "ph_target": 7.2,
+      "volume_loss": 0.02,
+      "turbidity_floor_ntu": 1.5,
+      "description": "Gravity settling removes suspended solids and a sludge layer is drawn off. The model removes 35% of the remaining turbidity and 2% of dissolved solids, with a 2% water loss."
+    },
+    {
+      "key": "sand_filtration",
+      "name": "Sand Filtration",
+      "order": 4,
+      "type": "physical",
+      "turbidity_removal": 0.55,
+      "tds_removal": 0.05,
+      "ph_pull": 0.05,
+      "ph_target": 7.2,
+      "volume_loss": 0.015,
+      "turbidity_floor_ntu": 1.0,
+      "description": "Water percolates through graded gravel and sand beds. 55% of the remaining turbidity and 5% of TDS are modelled as removed, with 1.5% backwash/retention loss."
+    },
+    {
+      "key": "carbon_filtration",
+      "name": "Activated Carbon Filtration",
+      "order": 5,
+      "type": "adsorption",
+      "turbidity_removal": 0.45,
+      "tds_removal": 0.20,
+      "ph_pull": 0.12,
+      "ph_target": 7.2,
+      "volume_loss": 0.01,
+      "turbidity_floor_ntu": 0.5,
+      "description": "Granular activated carbon adsorbs dissolved organics, odour and some colour. The model removes 45% of remaining turbidity and 20% of TDS and gently pulls pH toward neutral."
+    },
+    {
+      "key": "disinfection",
+      "name": "UV Disinfection (Simulated)",
+      "order": 6,
+      "type": "disinfection",
+      "turbidity_removal": 0.05,
+      "tds_removal": 0.0,
+      "ph_pull": 0.02,
+      "ph_target": 7.2,
+      "volume_loss": 0.0,
+      "turbidity_floor_ntu": 0.3,
+      "description": "A low-pressure UV chamber is modelled at a fixed dose. The microbial reduction is a calculated log10 value based on an assumed D90 dose; no pathogen test is performed or implied."
+    },
+    {
+      "key": "quality_monitoring",
+      "name": "Quality Monitoring",
+      "order": 7,
+      "type": "monitoring",
+      "turbidity_removal": 0.0,
+      "tds_removal": 0.0,
+      "ph_pull": 0.0,
+      "ph_target": 7.2,
+      "volume_loss": 0.0,
+      "turbidity_floor_ntu": 0.0,
+      "description": "Simulated pH, TDS and turbidity are read from the model output. These are calculated values, not sensor measurements."
+    },
+    {
+      "key": "storage",
+      "name": "Treated Water Storage",
+      "order": 8,
+      "type": "passive",
+      "turbidity_removal": 0.05,
+      "tds_removal": 0.0,
+      "ph_pull": 0.0,
+      "ph_target": 7.2,
+      "volume_loss": 0.01,
+      "turbidity_floor_ntu": 0.3,
+      "description": "Treated water is held in a covered storage tank. A final 5% settling of turbidity and 1% standing loss are modelled."
+    }
+  ],
+  "uv": {
+    "dose_mj_cm2": 40,
+    "d90_mj_cm2": 10,
+    "max_log_reduction": 4.0,
+    "reference_organism": "Generic bacterial indicator (illustrative D90 value; not a validated disinfection claim)"
+  },
+  "criteria": {
+    "ph_min": 6.5,
+    "ph_max": 8.4,
+    "tds_preferred_max_ppm": 500,
+    "tds_hard_max_ppm": 1200,
+    "turbidity_preferred_max_ntu": 30,
+    "turbidity_hard_max_ntu": 100,
+    "soil_moisture_postpone_pct": 65,
+    "target_soil_moisture_pct": 75,
+    "min_reuse_volume_l": 5,
+    "reference_notes": "pH band and TDS/turbidity screening thresholds are configurable engineering criteria informed by FAO Irrigation and Drainage Paper 29, WHO (2006) safe-use guidance and ISO 16075. They do not establish microbiological safety."
+  },
+  "irrigation": {
+    "default_area_m2": 12,
+    "default_root_depth_mm": 300,
+    "default_efficiency": 0.9,
+    "default_soil_moisture_pct": 45,
+    "field_capacity_pct": 100,
+    "wilting_point_pct": 20
+  }
+}
